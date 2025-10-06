@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sozlamalar formasini meros qilish -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.product.sync</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="90"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Mahsulot Sinxronizatsiyasi" name="product_sync" groups="base.group_system">
+                    <block title="Sinxronizatsiya Sozlamalari" name="sync_settings">
+                        <setting id="product_sync_enabled_setting" 
+                                 help="Boshqa Odoo tizimidan avtomatik mahsulot sinxronizatsiyasini yoqish">
+                            <field name="product_sync_enabled"/>
+                            <div class="content-group" invisible="not product_sync_enabled">
+                                <div class="row mt16">
+                                    <label for="product_sync_interval" class="col-lg-3 o_light_label"/>
+                                    <field name="product_sync_interval"/>
+                                </div>
+                                <div class="row mt16">
+                                    <label for="product_sync_sales" string="Sotuvlarni sinxronlashtirish" class="col-lg-3 o_light_label"/>
+                                    <field name="product_sync_sales"/>
+                                </div>
+                                <div class="row">
+                                    <label for="product_sync_images" string="Rasmlarni sinxronlashtirish" class="col-lg-3 o_light_label"/>
+                                    <field name="product_sync_images"/>
+                                </div>
+                            </div>
+                        </setting>
+                        
+                        <setting id="product_sync_connection_setting" 
+                                 string="Manba Odoo Ulanishi"
+                                 help="Manba Odoo tizimi uchun ulanish ma'lumotlarini sozlang">
+                            <div class="content-group" invisible="not product_sync_enabled">
+                                <div class="row mt16">
+                                    <label for="product_sync_url" string="Manba URL" class="col-lg-3 o_light_label"/>
+                                    <field name="product_sync_url" placeholder="https://source.odoo.com"/>
+                                </div>
+                                <div class="row">
+                                    <label for="product_sync_db" string="Ma'lumotlar bazasi" class="col-lg-3 o_light_label"/>
+                                    <field name="product_sync_db" placeholder="database_name"/>
+                                </div>
+                                <div class="row">
+                                    <label for="product_sync_username" string="Foydalanuvchi" class="col-lg-3 o_light_label"/>
+                                    <field name="product_sync_username" placeholder="admin"/>
+                                </div>
+                                <div class="row">
+                                    <label for="product_sync_password" string="Parol" class="col-lg-3 o_light_label"/>
+                                    <field name="product_sync_password" password="True"/>
+                                </div>
+                                <div class="row mt16">
+                                    <button name="action_test_product_connection" 
+                                            string="Ulanishni Tekshirish" 
+                                            type="object" 
+                                            class="btn-primary"
+                                            invisible="not product_sync_url or not product_sync_db"/>
+                                    <button name="action_sync_products_now" 
+                                            string="Hozir Sinxronlashtirish" 
+                                            type="object" 
+                                            class="btn-secondary ms-2"
+                                            invisible="not product_sync_url or not product_sync_db"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Sozlamalar harakati -->
+    <record id="action_product_sync_settings" model="ir.actions.act_window">
+        <field name="name">Mahsulot Sinxronizatsiya Sozlamalari</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'product_sync'}</field>
+    </record>
+</odoo>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Asosiy menyu - Yangi ilova -->
+    <menuitem id="menu_product_sync_root"
+              name="Mahsulotlar Sinxronizatsiyasi"
+              sequence="50"
+              web_icon="product_sync,static/icon.png"/>
+    
+    <!-- Sinxronizatsiya konfiguratsiyasi -->
+    <menuitem id="menu_product_sync_config"
+              name="Sinxronizatsiya"
+              parent="menu_product_sync_root"
+              action="action_product_sync_config"
+              sequence="10"/>
+    
+    <!-- Sozlamalar -->
+    <menuitem id="menu_product_sync_settings"
+              name="Sozlamalar"
+              parent="menu_product_sync_root"
+              action="action_product_sync_settings"
+              sequence="99"
+              groups="base.group_system"/>
+    
+    <!-- Mahsulotlar (mavjud mahsulotlar menyusiga havola) -->
+    <menuitem id="menu_product_sync_products"
+              name="Mahsulotlar"
+              parent="menu_product_sync_root"
+              action="product.product_template_action"
+              sequence="20"/>
+</odoo>
